@@ -1,0 +1,55 @@
+{%- comment -%}
+  Back in stock signup. Shows only when the selected variant is sold out.
+  Saves the email as a customer tagged bis-<variant id>.
+{%- endcomment -%}
+<div class="bis" data-bis {% if variant.available %}hidden{% endif %}>
+  {%- form 'customer', class: 'bis__form' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="bis__done">Thanks, we'll email you when it's back.</p>
+    {%- else -%}
+      <p class="bis__title">Sold out. Want an email when it's back?</p>
+      <input type="hidden" name="contact[tags]" value="bis-{{ variant.id }}" data-bis-tag>
+      <input type="hidden" name="contact[accepts_marketing]" value="false">
+      <label class="visually-hidden" for="BisEmail-{{ product.id }}">Email</label>
+      <div class="bis__row">
+        <input
+          id="BisEmail-{{ product.id }}"
+          type="email"
+          name="contact[email]"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+        <button type="submit">Notify me</button>
+      </div>
+      {%- if form.errors -%}
+        <p class="bis__error">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div>
+
+<style>
+  .bis { margin-top: 1rem; padding: 1rem; border: 1px solid #e3e3e3; border-radius: 4px; }
+  .bis__title { margin: 0 0 0.5rem; font-weight: 600; }
+  .bis__row { display: flex; gap: 0.5rem; }
+  .bis__row input { flex: 1; padding: 0.6rem; }
+  .bis__error { color: #b42318; font-size: 0.85rem; }
+</style>
+
+<script>
+  (() => {
+    const box = document.currentScript.previousElementSibling.previousElementSibling;
+    const tag = box.querySelector('[data-bis-tag]');
+    const variants = {{ product.variants | json }};
+
+    document.addEventListener('variant:change', (e) => {
+      const variant = e.detail && (e.detail.variant || e.detail);
+      if (!variant || !variant.id) return;
+      const match = variants.find((v) => v.id === variant.id);
+      const soldOut = match ? !match.available : !variant.available;
+      box.hidden = !soldOut;
+      if (tag) tag.value = 'bis-' + variant.id;
+    });
+  })();
+</script>
