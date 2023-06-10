@@ -1,0 +1,19 @@
+{
+  "name": "shopify-back-in-stock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Back in stock alerts using customer tags, no app required",
+  "type": "module",
+  "scripts": {
+    "check": "node src/index.js",
+    "check:dry": "node src/index.js --dry-run"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.14"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
