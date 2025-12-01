@@ -35,7 +35,7 @@ Each run is logged to `sent.log` so you can see who was emailed and when.
 ### Cron example
 
 ```
-*/30 * * * * cd /home/nawal/shopify-back-in-stock && /usr/bin/node src/index.js >> cron.log 2>&1
+*/30 * * * * cd /home/nawal/restock-alerts && /usr/bin/node src/index.js >> cron.log 2>&1
 ```
 
 ## Limits

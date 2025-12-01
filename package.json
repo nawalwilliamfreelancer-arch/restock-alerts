@@ -1,5 +1,5 @@
 {
-  "name": "shopify-back-in-stock",
+  "name": "restock-alerts",
   "version": "1.0.0",
   "private": true,
   "description": "Back in stock alerts using customer tags, no app required",
